@@ -1,0 +1,17 @@
+@model ReservationStatus
+@if (Model == ReservationStatus.Pending)
+{
+    <span class="badge bg-warning text-dark">Oczekuje</span>
+}
+else if (Model == ReservationStatus.Approved)
+{
+    <span class="badge bg-success">Zatwierdzona</span>
+}
+else if (Model == ReservationStatus.Rejected)
+{
+    <span class="badge bg-danger">Odrzucona</span>
+}
+else
+{
+    <span class="badge bg-secondary">Anulowana</span>
+}

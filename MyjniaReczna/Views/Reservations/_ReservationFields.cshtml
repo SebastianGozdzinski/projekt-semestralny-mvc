@@ -1,0 +1,36 @@
+@model ReservationViewModel
+<input type="hidden" asp-for="Id" />
+<div class="mb-3">
+    <label asp-for="ServiceId" class="form-label"></label>
+    <select asp-for="ServiceId" asp-items="ViewBag.Services" class="form-select">
+        <option value="">Wybierz usługę</option>
+    </select>
+    <span asp-validation-for="ServiceId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Date" class="form-label"></label>
+    <input asp-for="Date" class="form-control" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+    <span asp-validation-for="Date" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="TimeSlotId" class="form-label"></label>
+    <select asp-for="TimeSlotId" class="form-select" data-url="@Url.Action("GetFreeSlots", "Reservations")" data-selected="@Model.TimeSlotId">
+        <option value="">Najpierw wybierz usługę i dzień</option>
+    </select>
+    <span asp-validation-for="TimeSlotId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="LicensePlate" class="form-label"></label>
+    <input asp-for="LicensePlate" class="form-control" />
+    <span asp-validation-for="LicensePlate" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="CarModel" class="form-label"></label>
+    <input asp-for="CarModel" class="form-control" />
+    <span asp-validation-for="CarModel" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Notes" class="form-label"></label>
+    <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+    <span asp-validation-for="Notes" class="text-danger"></span>
+</div>

@@ -1,0 +1,34 @@
+@model List<Service>
+@{
+    ViewData["Title"] = "Usługi";
+}
+<div class="welcome mb-4">
+    <h1>Ręczne mycie samochodów</h1>
+    <div class="row">
+        <div class="col-md-4"><span class="step">1</span> Wybierz usługę i termin</div>
+        <div class="col-md-4"><span class="step">2</span> Przywieź i zostaw auto</div>
+        <div class="col-md-4"><span class="step">3</span> Odbierz czysty samochód</div>
+    </div>
+</div>
+
+<h2>Nasze usługi</h2>
+
+<div class="row">
+    @foreach (var service in Model)
+    {
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card service-card h-100">
+                <div class="card-header">@service.Name</div>
+                <div class="card-body d-flex flex-column">
+                    <p>@service.Description</p>
+                    <p>Czas: @service.DurationMinutes min</p>
+                    <p class="price mt-auto">@service.Price.ToString("0.00") zł</p>
+                    @if (!User.IsInRole("Admin"))
+                    {
+                        <a class="btn btn-primary" asp-controller="Reservations" asp-action="Create" asp-route-serviceId="@service.Id">Zarezerwuj</a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

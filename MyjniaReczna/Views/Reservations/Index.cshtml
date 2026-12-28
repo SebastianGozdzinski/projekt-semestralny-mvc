@@ -1,0 +1,53 @@
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Moje rezerwacje";
+}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Moje rezerwacje</h1>
+    <a class="btn btn-primary" asp-action="Create">Nowa rezerwacja</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>Nie masz jeszcze żadnych rezerwacji.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Oddanie auta</th>
+                    <th>Odbiór około</th>
+                    <th>Usługa</th>
+                    <th>Samochód</th>
+                    <th>Cena</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@item.Date.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@item.Date.AddMinutes(item.Service.DurationMinutes).ToString("HH:mm")</td>
+                        <td>@item.Service.Name</td>
+                        <td>@item.CarModel, @item.LicensePlate</td>
+                        <td class="text-nowrap">@item.Price.ToString("0.00") zł</td>
+                        <td><partial name="_Status" model="item.Status" /></td>
+                        <td class="text-end text-nowrap">
+                            @if (item.CanBeChanged())
+                            {
+                                <a class="btn btn-sm btn-secondary" asp-action="Edit" asp-route-id="@item.Id">Edytuj</a>
+                                <form asp-action="Cancel" asp-route-id="@item.Id" method="post" class="d-inline" data-confirm="Czy na pewno anulować rezerwację?">
+                                    <button class="btn btn-sm btn-danger">Anuluj</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

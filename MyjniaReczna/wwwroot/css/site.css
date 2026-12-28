@@ -1,0 +1,181 @@
+:root {
+    --accent: #2ec4b6;
+    --accent-dark: #22a196;
+    --panel: #1f2b38;
+    --border: #33475b;
+}
+
+[data-bs-theme=dark] {
+    --bs-body-bg: #16202b;
+    --bs-body-color: #e4eaf0;
+    --bs-border-color: #33475b;
+    --bs-link-color-rgb: 46, 196, 182;
+    --bs-link-hover-color-rgb: 110, 224, 213;
+    --bs-secondary-color: #a9b8c6;
+    --bs-danger-rgb: 255, 123, 134;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 24px 0 16px;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+}
+
+.main-navbar {
+    background-color: #0f1720;
+    border-bottom: 3px solid var(--accent);
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.navbar-brand span {
+    color: var(--accent);
+}
+
+.main-navbar .nav-link:hover {
+    color: var(--accent);
+}
+
+.welcome {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px;
+}
+
+.welcome .row > div {
+    margin-top: 10px;
+}
+
+.step {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    margin-right: 6px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: bold;
+    background-color: var(--accent);
+    color: #0f1720;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-color: #0f1720;
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-hover-color: #0f1720;
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+    --bs-btn-active-color: #0f1720;
+    font-weight: bold;
+}
+
+.card {
+    --bs-card-bg: var(--panel);
+    --bs-card-border-color: var(--border);
+}
+
+.card-header {
+    background-color: #28384a;
+    font-weight: bold;
+}
+
+.service-card {
+    border-top: 3px solid var(--accent);
+}
+
+.service-card:hover {
+    border-color: var(--accent);
+}
+
+.form-card {
+    max-width: 550px;
+    margin: 0 auto;
+}
+
+.form-control,
+.form-select {
+    background-color: #16202b;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    background-color: #16202b;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46, 196, 182, 0.3);
+}
+
+.form-check-input:checked {
+    background-color: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.stat-card {
+    border-left: 5px solid var(--accent);
+}
+
+.stat {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.table {
+    --bs-table-bg: var(--panel);
+    --bs-table-striped-bg: #243241;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background-color: #0f1720;
+    color: var(--accent);
+}
+
+.modal-content {
+    background-color: var(--panel);
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+}
+
+#calendar {
+    background-color: var(--panel);
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    --fc-page-bg-color: #0f1720;
+    --fc-border-color: #33475b;
+    --fc-today-bg-color: rgba(46, 196, 182, 0.1);
+    --fc-button-bg-color: #28384a;
+    --fc-button-border-color: #33475b;
+}

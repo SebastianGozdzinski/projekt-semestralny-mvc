@@ -1,0 +1,50 @@
+@model AddSlotsViewModel
+@{
+    ViewData["Title"] = "Terminy";
+}
+<h1>Terminy</h1>
+
+<div class="card mb-4">
+    <div class="card-header">Dodawanie terminów</div>
+    <div class="card-body">
+        <form asp-action="Create" method="post" class="row">
+            <div class="col-md-3 mb-3">
+                <label asp-for="Date" class="form-label"></label>
+                <input asp-for="Date" class="form-control" />
+                <span asp-validation-for="Date" class="text-danger"></span>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label asp-for="From" type="time" asp-format="{0:HH:mm}" class="form-label"></label>
+                <input asp-for="From" type="time" asp-format="{0:HH:mm}" class="form-control" />
+                <span asp-validation-for="From" class="text-danger"></span>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label asp-for="To" class="form-label"></label>
+                <input asp-for="To" type="time" asp-format="{0:HH:mm}" class="form-control" />
+                <span asp-validation-for="To" class="text-danger"></span>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label asp-for="DurationMinutes" class="form-label"></label>
+                <input asp-for="DurationMinutes" class="form-control" />
+                <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+            </div>
+            <div>
+                <button class="btn btn-primary">Dodaj</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p>Szary - wolny, pomarańczowy - oczekuje, zielony - zatwierdzony. Kliknij wolny termin, żeby go usunąć.</p>
+<div id="calendar" data-url="@Url.Action("GetEvents")"></div>
+
+<form asp-action="Delete" method="post" id="deleteForm" data-confirm="Czy na pewno usunąć termin?">
+    <input type="hidden" name="id" id="deleteId" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/fullcalendar/index.global.min.js"></script>
+    <script src="~/lib/fullcalendar/pl.global.min.js"></script>
+    <script src="~/js/calendar.js" asp-append-version="true"></script>
+}
